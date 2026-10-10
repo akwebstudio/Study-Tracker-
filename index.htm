@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>College Study Tracker</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--text:#182230;--muted:#657187;--line:#e5eaf2;--accent:#2457a7;--accent2:#0d9488;--green:#159b72;--amber:#d97706;--red:#dc4c64;--shadow:0 12px 34px rgba(26,36,64,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:background .2s,color .2s}
+body.dark{--bg:#0c1220;--panel:#151e2f;--text:#eef2ff;--muted:#a4aec2;--line:#29354a;--shadow:0 12px 34px rgba(0,0,0,.2);--accent:#9293ff;--accent2:#b59aff}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9293ff;outline-offset:2px}
+.app{max-width:1180px;margin:auto;padding:16px}.topbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:6px 0 20px}.brand{display:flex;align-items:center;gap:11px}.logo{height:44px;width:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#2457a7,#0d9488);color:white;font-weight:900;font-size:19px;box-shadow:var(--shadow)}h1{font-size:clamp(20px,4vw,27px);margin:0;letter-spacing:-.6px}.subtitle{font-size:12px;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 12px;border-radius:11px;font-weight:650}.btn.primary{background:var(--accent);color:white;border-color:transparent}.btn.small{font-size:12px;padding:6px 9px}.hero{background:linear-gradient(120deg,#1d4e89,#087f8c 78%,#0d9488);border-radius:22px;padding:22px;color:white;display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:var(--shadow);margin-bottom:16px}.hero h2{margin:0 0 5px;font-size:clamp(22px,4vw,30px);letter-spacing:-.7px}.hero p{margin:0;opacity:.86;max-width:620px}.semester-switch{display:flex;gap:7px;background:rgba(255,255,255,.16);padding:5px;border-radius:13px;flex-shrink:0}.semester-switch button{border:0;color:white;background:transparent;border-radius:9px;padding:9px 12px;font-weight:750}.semester-switch button.active{background:white;color:#2457a7}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat,.panel,.subject-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 18px rgba(26,36,64,.045)}.stat{padding:16px}.stat-top{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;font-weight:700}.stat strong{display:block;font-size:27px;letter-spacing:-1px;margin:8px 0 3px}.stat small{color:var(--muted)}.mini-track,.track{height:7px;background:var(--line);border-radius:20px;overflow:hidden}.mini-track span,.track span{display:block;height:100%;background:linear-gradient(90deg,#2457a7,#0d9488);border-radius:20px;transition:width .25s}
+.semester-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}.semester-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px 12px;align-items:center;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);box-shadow:0 5px 18px rgba(26,36,64,.045)}.semester-card b{display:block;font-size:14px}.semester-card small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.semester-card>strong{font-size:18px;color:var(--accent)}.semester-card .track{grid-column:1/-1;width:100%}.semester-card.active{border-color:color-mix(in srgb,var(--accent) 48%,var(--line));background:color-mix(in srgb,var(--accent) 4%,var(--panel))}.semester-card .track span{background:linear-gradient(90deg,#2457a7,#0d9488)}
+.main-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr);gap:16px;align-items:start}.panel{padding:17px;margin-bottom:16px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.panel h3{margin:0;font-size:16px}.muted{color:var(--muted)}.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.subject-card{padding:15px;box-shadow:none}.subject-head{display:flex;gap:10px;align-items:flex-start}.subject-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--accent) 13%,transparent);font-size:19px;flex-shrink:0}.subject-title{font-weight:800;line-height:1.25}.subject-code{font-size:11px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.pill{display:inline-flex;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:800;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);margin-top:9px}.subject-progress{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin:13px 0 7px;color:var(--muted)}.subject-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}.text-btn{border:0;background:transparent;color:var(--accent);font-weight:800;padding:5px 0}.subject-detail{display:none}.subject-detail.open{display:block}.breadcrumb{font-size:12px;color:var(--muted);margin-bottom:8px}.detail-title{font-size:21px;margin:0 0 5px}.detail-meta{font-size:12px;color:var(--muted);margin-bottom:15px}.unit{border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}.unit summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px;background:color-mix(in srgb,var(--accent) 5%,var(--panel));cursor:pointer;font-weight:800}.unit summary::-webkit-details-marker{display:none}.unit summary .unit-count{font-size:11px;color:var(--muted);font-weight:650}.topic{padding:12px 13px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.topic-name{font-size:13px;font-weight:650}.topic-controls{display:flex;gap:6px;align-items:center}.status-select{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:6px 7px;border-radius:9px;font-size:11px;max-width:130px}.revision{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);white-space:nowrap}.revision input{accent-color:var(--green);width:16px;height:16px}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.search{width:100%;padding:11px 12px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}.list-row{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding:10px 0;font-size:13px}.list-row:first-of-type{border-top:0}.bar-row{margin:13px 0}.bar-label{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:6px}.bar-label span:last-child{color:var(--muted)}.empty{padding:25px 10px;text-align:center;color:var(--muted);font-size:13px}.hidden{display:none!important}.footer{text-align:center;color:var(--muted);font-size:11px;padding:15px 0 8px}.notice{font-size:12px;color:var(--muted);background:color-mix(in srgb,var(--amber) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--amber) 25%,var(--line));padding:11px 12px;border-radius:12px;margin-top:10px}.modal-backdrop{position:fixed;inset:0;background:#080d1ab8;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-backdrop.show{display:flex}.modal{width:min(500px,100%);max-height:90vh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:var(--shadow)}.modal h3{margin:0 0 12px}.field{display:grid;gap:5px;margin:12px 0}.field label{font-size:12px;color:var(--muted);font-weight:750}.field input,.field select,.field textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#101827;color:white;padding:11px 15px;border-radius:12px;box-shadow:var(--shadow);z-index:20;font-size:13px;max-width:90vw;text-align:center}.ring{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--pct),var(--line) 0);position:relative;flex-shrink:0}.ring:before{content:"";position:absolute;inset:7px;background:var(--panel);border-radius:50%}.ring b{z-index:1;font-size:15px;color:var(--text)}.hero-right{display:flex;align-items:center;gap:12px}.hero-right small{display:block;opacity:.8;font-size:11px}
+ .secondary-panel{padding:0;overflow:hidden}.section-summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;cursor:pointer}.section-summary::-webkit-details-marker{display:none}.section-summary strong{display:block;font-size:14px}.section-summary small{display:block;color:var(--muted);font-size:11px;margin-top:3px;font-weight:400}.summary-mark{font-size:20px;color:var(--accent);font-weight:500}.secondary-panel[open] .summary-mark{transform:rotate(45deg)}.panel-inner{padding:0 14px 14px}.secondary-panel .panel-head{margin-top:0}.secondary-panel .panel-inner .panel-head{padding-top:2px}
+
+.topic-check{width:20px;height:20px;accent-color:var(--green);flex-shrink:0}.topic-title-row{display:flex;align-items:flex-start;gap:9px;min-width:0}.topic-title-row .topic-name{flex:1}.topic.completed .topic-name{text-decoration:line-through;color:var(--muted)}.topic-status{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:5px 7px;border-radius:9px;font-size:11px;max-width:115px}.subtopic-area{grid-column:1/-1;margin:0 0 0 29px;padding:8px 0 0;border-top:1px dashed var(--line)}.subtopic-row{display:flex;align-items:center;gap:8px;padding:7px 0;font-size:12px}.subtopic-row label{display:flex;align-items:center;gap:8px;flex:1}.subtopic-row input{width:17px;height:17px;accent-color:var(--green)}.subtopic-row.done span{text-decoration:line-through;color:var(--muted)}.subtopic-actions{display:flex;gap:10px;align-items:center}.subtopic-toggle{border:0;background:transparent;color:var(--accent);font-size:11px;font-weight:750;padding:5px 0}.bottom-nav{position:fixed;z-index:8;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--panel) 94%,transparent);border-top:1px solid var(--line);backdrop-filter:blur(12px)}.bottom-nav button{flex:1;max-width:180px;border:0;background:transparent;color:var(--muted);border-radius:11px;padding:7px 4px;font-size:11px;font-weight:750}.bottom-nav button span{display:block;font-size:18px;line-height:1.25;margin-bottom:2px}.bottom-nav button.active{background:color-mix(in srgb,var(--accent) 11%,var(--panel));color:var(--accent)}body{padding-bottom:78px}.section-anchor{scroll-margin-top:14px}
+
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.main-grid{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.hero-right{width:100%;justify-content:space-between}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.semester-card{padding:12px}.semester-cards{gap:8px}.app{padding:11px}.topbar{align-items:flex-start}.brand{gap:8px}.logo{width:38px;height:38px}.subtitle{max-width:180px}.actions .btn{padding:8px 9px;font-size:12px}.hero{padding:17px;border-radius:18px}.hero-right{align-items:flex-end}.semester-switch button{padding:8px 10px}.stat{padding:12px}.stat strong{font-size:23px}.panel{padding:13px;border-radius:16px}.subject-grid{grid-template-columns:1fr}.topic{grid-template-columns:1fr;gap:8px}.topic-controls{justify-content:space-between}.status-select{max-width:170px}.filters{grid-template-columns:1fr}.subject-card{padding:13px}}
+@media print{.bottom-nav{display:none!important}body{padding-bottom:0!important}.secondary-panel{display:block!important}.secondary-panel:not([open]) .panel-inner{display:block!important}.section-summary .summary-mark{display:none!important}body{background:white!important;color:#111!important}.topbar .actions,.semester-switch,.toolbar,.text-btn,.btn,.filters,.search,.revision input,.status-select{display:none!important}.app{max-width:none;padding:0}.hero{background:#eee!important;color:#111!important;box-shadow:none}.stat,.panel,.subject-card{box-shadow:none;break-inside:avoid;background:white!important;color:#111!important;border-color:#bbb}.main-grid{display:block}.subject-grid{grid-template-columns:repeat(2,1fr)}.subject-detail{display:block!important}.footer{color:#555}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="logo">CS</div><div><h1>College Study Tracker</h1><div class="subtitle">B.A. First Year · Panjab University · 2026–27</div></div></div>
+    <div class="actions">
+      <button class="btn" id="themeBtn" aria-label="Toggle colour theme">☾ Theme</button>
+      <input type="file" id="restoreFile" accept="application/json,.json" class="hidden">
+    </div>
+  </header>
+
+  <section class="hero section-anchor" id="homeSection">
+    <div><h2>Small steps. Real progress.</h2><p>Track syllabus coverage, revision and study consistency across both semesters. Your progress saves automatically on this device.</p></div>
+    <div class="hero-right"><div class="ring" id="heroRing" style="--pct:0%"><b id="heroPct">0%</b></div></div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><div class="stat-top"><span>SYLLABUS COMPLETE</span><span>◉</span></div><strong id="statProgress">0%</strong><div class="mini-track"><span id="statBar" style="width:0%"></span></div><small id="statCount">0 of 0 topics</small></div>
+    <div class="stat"><div class="stat-top"><span>TOPICS IN PROGRESS</span><span>↗</span></div><strong id="statInProgress">0</strong><small>Across enabled subjects</small></div>
+    <div class="stat"><div class="stat-top"><span>REVISIONS DONE</span><span>✓</span></div><strong id="statRevision">0</strong><small id="statRevisionSub">Revision checkmarks</small></div>
+    <div class="stat"><div class="stat-top"><span>STUDY DAYS</span><span>▦</span></div><strong id="statDays">0</strong><small>Days with tracker activity</small></div>
+  </section>
+
+  <section class="semester-cards section-anchor" id="semesterCards" aria-label="Choose semester">
+    <button class="semester-card active" data-sem-card="1"><span><b>Semester I</b><small id="sem1Count">0 of 0 topics completed</small></span><strong id="sem1Pct">0%</strong><span class="track"><span id="sem1Bar" style="width:0%"></span></span></button>
+    <button class="semester-card" data-sem-card="2"><span><b>Semester II</b><small id="sem2Count">0 of 0 topics completed</small></span><strong id="sem2Pct">0%</strong><span class="track"><span id="sem2Bar" style="width:0%"></span></span></button>
+  </section>
+
+  <div class="main-grid">
+    <main>
+      <section class="panel section-anchor" id="overviewPanel">
+        <div class="panel-head"><h3 id="subjectsHeading">Your subjects · Semester I</h3><button class="btn small" id="addSubjectBtn">＋ Add subject</button></div>
+        <div class="subject-grid" id="subjectGrid"></div>
+        <div class="notice">Syllabus topics are taken from the uploaded 2026–27 semester PDFs. Use Add subject/topic for your own study plan; personal additions remain separate from the source syllabus.</div>
+      </section>
+
+      <section class="panel subject-detail" id="detailPanel">
+        <div class="breadcrumb"><button class="text-btn" id="backBtn">← All subjects</button> / <span id="detailCrumb">Subject</span></div>
+        <div class="panel-head"><div><h2 class="detail-title" id="detailTitle">Subject</h2><div class="detail-meta" id="detailMeta"></div></div><button class="btn small" id="editSubjectBtn">Edit</button></div>
+        <div class="toolbar"><button class="btn small" id="expandAllBtn">Expand all units</button><button class="btn small" id="collapseAllBtn">Collapse all</button><button class="btn small" id="addTopicBtn">＋ Add topic</button></div>
+        <div id="unitList"></div>
+      </section>
+
+      <details class="panel secondary-panel" id="searchPanel">
+        <summary class="section-summary"><span><strong>Find a topic</strong><small>Search across your syllabus when you need to</small></span><span class="summary-mark">＋</span></summary>
+        <div class="panel-inner">
+        <input class="search" id="searchInput" placeholder="Search e.g. latitude, public speaking…" autocomplete="off">
+        <div class="filters"><select class="search" id="statusFilter"><option value="all">All statuses</option><option value="not">Not started</option><option value="progress">In progress</option><option value="done">Completed</option><option value="revision">Revision due</option></select><select class="search" id="subjectFilter"><option value="all">All subjects</option></select></div>
+        <div id="searchResults"><div class="empty">Type a keyword or choose a filter to show matching topics.</div></div>
+        </div>
+      </details>
+    </main>
+
+    <aside>
+      <details class="panel secondary-panel section-anchor" id="statsSection">
+        <summary class="section-summary"><span><strong>Progress by subject</strong><small id="semLabel">Sem I · View detailed breakdown</small></span><span class="summary-mark">＋</span></summary>
+        <div class="panel-inner">
+        <div id="subjectBars"></div>
+        </div>
+      </details>
+      <details class="panel secondary-panel">
+        <summary class="section-summary"><span><strong>Study activity</strong><small>Last 7 days · View chart</small></span><span class="summary-mark">＋</span></summary>
+        <div class="panel-inner">
+        <div id="activityChart"></div>
+        <div class="muted" style="font-size:11px;margin-top:8px">A day counts when you update a topic or revision checkbox. This is a tracker activity count, not a timer.</div>
+        </div>
+      </details>
+      <details class="panel secondary-panel">
+        <summary class="section-summary"><span><strong>Quick filters</strong><small>Jump to topics by status</small></span><span class="summary-mark">＋</span></summary>
+        <div class="panel-inner">
+        <div class="list-row"><span>Need to start</span><button class="text-btn" data-quick="not">View topics →</button></div>
+        <div class="list-row"><span>In progress</span><button class="text-btn" data-quick="progress">View topics →</button></div>
+        <div class="list-row"><span>Revision due</span><button class="text-btn" data-quick="revision">View topics →</button></div>
+        <div class="list-row"><span>Completed</span><button class="text-btn" data-quick="done">View topics →</button></div>
+        </div>
+      </details>
+      <details class="panel secondary-panel section-anchor" id="settingsSection">
+        <summary class="section-summary"><span><strong>Backup & settings</strong><small>Save progress or reset tracker</small></span><span class="summary-mark">＋</span></summary>
+        <div class="panel-inner">
+        <p class="muted" style="font-size:12px;margin-top:0">Your checklist is stored in this browser on this device. It does not automatically sync to another phone.</p>
+        <div class="toolbar"><button class="btn small" id="backupBtn">↧ Download backup</button><button class="btn small" id="restoreBtn">↥ Restore backup</button><button class="btn small" id="printBtn">⎙ Print progress</button><button class="btn small" id="resetBtn">Reset progress</button></div>
+        </div>
+      </details>
+    </aside>
+  </div>
+  <div class="footer">College Study Tracker · Made for mobile-first study planning · Backup regularly before changing phones.</div>
+</div>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+  <button class="active" data-nav="home"><span>⌂</span>Home</button>
+  <button data-nav="subjects"><span>▤</span>Subjects</button>
+  <button data-nav="stats"><span>▥</span>Stats</button>
+  <button data-nav="settings"><span>⚙</span>Settings</button>
+</nav>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true"><h3 id="modalTitle">Edit</h3><div id="modalBody"></div><div class="modal-actions"><button class="btn" id="modalCancel">Cancel</button><button class="btn primary" id="modalSave">Save</button></div></div></div>
+<div class="toast hidden" id="toast"></div>
+<script>
+const initialData = {
+  "1": [
+    {
+      "id": "s1-eng-aec",
+      "name": "Language Skills: Listening and Speaking",
+      "code": "ENG-AEC-1-101",
+      "category": "AEC · 2 credits",
+      "icon": "🗣️",
+      "source": "Sem 1.pdf",
+      "enabled": true,
+      "units": [
+        {
+          "name": "Unit I · Sounds of English",
+          "topics": [
+            "Sounds of English"
+          ]
+        },
+        {
+          "name": "Unit II · Language Use in Various Situations",
+          "topics": [
+            "Language Use in Various Situations"
+          ]
+        },
+        {
+          "name": "Unit III · Art of Public Speaking",
+          "topics": [
+            "Group Discussion",
+            "Interview"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1-phi-vac",
+      "name": "Philosophy of Swami Vivekananda",
+      "code": "PHI-VAC-1-101",
+      "category": "VAC · 2 credits",
+      "icon": "🪷",
+      "source": "Sem 1.pdf",
+      "enabled": true,
+      "units": [
+        {
+          "name": "Unit I",
+          "topics": [
+            "Swami Vivekananda: his early life and his making under Sri Ramakrishna",
+            "Universal Religion",
+            "National Integration"
+          ]
+        },
+        {
+          "name": "Unit II",
+          "topics": [
+            "Bhakti Yoga",
+            "Gyan Yoga",
+            "Raj Yoga",
+            "Swami Vivekananda and his message to youth"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1-geo-sec",
+      "name": "Reading Atlas",
+      "code": "GEOG-SEC-1-101",
+      "category": "SEC · 3 credits",
+      "icon": "🗺️",
+      "source": "Sem 1.pdf",
+      "enabled": true,
+      "units": [
+        {
+          "name": "Unit I · Understanding Atlas",
+          "topics": [
+            "Brief History of Atlas Making",
+            "Basics of Atlas: Latitude, Longitude, and Location",
+            "Grid, Time Zones, and Projections"
+          ]
+        },
+        {
+          "name": "Unit II · Knowing the Maps",
+          "topics": [
+            "Types of Maps and Map Classification",
+            "Map Symbols and Representation",
+            "Reading Information of Map Margins"
+          ]
+        },
+        {
+          "name": "Unit III · E-maps and Online Sources",
+          "topics": [
+            "E-map Sources (NATMO, SOI, Bhuwan Portal)",
+            "Reading and Using Google Maps",
+            "Using Online Apps for Weather Information"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1-pub-mdc",
+      "name": "Introduction to Public Administration",
+      "code": "PUB-MDC-1-101",
+      "category": "MDC · 3 credits",
+      "icon": "🏛️",
+      "source": "Sem 1.pdf",
+      "enabled": true,
+      "units": [
+        {
+          "name": "Unit 1",
+          "topics": [
+            "Meaning and Significance of Public Administration",
+            "Public Administration and Private Administration",
+            "Principles of Organisation: Hierarchy, Span of Control, Unity of Command",
+            "Authority and Responsibility"
+          ]
+        },
+        {
+          "name": "Unit 2",
+          "topics": [
+            "Communication: Concept, Types, Process and Barriers",
+            "Coordination: Concept, Methods and Hindrances",
+            "Leadership: Concept, Styles and Qualities of a Good Leader"
+          ]
+        },
+        {
+          "name": "Unit 3",
+          "topics": [
+            "Good Governance: Concept, Elements and Importance",
+            "e-Governance: Concept and Benefits for Government and Citizens",
+            "Right to Information: Salient Features of RTI Act and Benefits"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1-geo-dsc",
+      "name": "Introduction to Geography",
+      "code": "GEOG-DSC-1 (MAJ-1/MIN-1)-101",
+      "category": "DSC · 4 credits",
+      "icon": "🌍",
+      "source": "Sem 1.pdf",
+      "enabled": true,
+      "units": [
+        {
+          "name": "Unit I · Placing Geography in Context",
+          "topics": [
+            "Meaning, Nature, Divisions and Significance of Geography",
+            "Key Themes in Geography: Location, Place, Movement, Region, Human-Environment",
+            "Geography as Spatial Science",
+            "Geography as Social Science"
+          ]
+        },
+        {
+          "name": "Unit II · Geometry of the Earth",
+          "topics": [
+            "Latitude, Longitude, Time Zones and International Date Line",
+            "Size and Shape of the Earth",
+            "Earth-Sun Geometry: Rotation and Revolution, Earth’s Axis Tilt and Solar Altitude"
+          ]
+        },
+        {
+          "name": "Unit III · Earth Processes and Mechanisms",
+          "topics": [
+            "Internal Structure of the Earth: Evidences, Layers and Properties of Earth’s Interior",
+            "Continental Drift: Theory and Evidences",
+            "Plate Tectonics: Tectonic Plates, Movements and Mechanisms"
+          ]
+        },
+        {
+          "name": "Unit IV · Major Earth Features and Landforms",
+          "topics": [
+            "Types and Characteristics of Rocks: Igneous, Sedimentary and Metamorphic",
+            "Characteristics, Types and Distribution of Mountains",
+            "Characteristics and Types of Plains and Plateaus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1-his-dsc",
+      "name": "History of India up to c. 1200 CE",
+      "code": "HIS-DSC-1(MAJ/MIN)-101",
+      "category": "DSC · 4 credits",
+      "icon": "📜",
+      "source": "Sem 1.pdf",
+      "enabled": true,
+      "units": [
+        {
+          "name": "Unit I",
+          "topics": [
+            "Physical Features of India",
+            "Various Sources of Ancient Indian History"
+          ]
+        },
+        {
+          "name": "Unit II",
+          "topics": [
+            "Theories of Kingship",
+            "Sabha and Samiti",
+            "Saptanga Theory of Arthasastra"
+          ]
+        },
+        {
+          "name": "Unit III",
+          "topics": [
+            "Agrarian Taxation",
+            "Non-agrarian Taxation",
+            "Roads and Means of Transportation"
+          ]
+        },
+        {
+          "name": "Unit IV",
+          "topics": [
+            "Varna-ashramdharma",
+            "Jainism",
+            "Buddhism"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1-hcp",
+      "name": "History and Culture of Punjab up to c. 400 BC",
+      "code": "HCP-COMPL-1-101",
+      "category": "Compulsory · 2 credits",
+      "icon": "🏺",
+      "source": "Sem 1.pdf",
+      "enabled": true,
+      "units": [
+        {
+          "name": "Unit I",
+          "topics": [
+            "Ancient Punjab: Physical Features and Impact on History",
+            "Harappan Culture: Social, Economic and Religious Life",
+            "Causes of Disappearance of Harappan Culture",
+            "Main Features of Life in the Early Vedic Age",
+            "Political, Social, Economic and Religious Life of Later Vedic Aryans"
+          ]
+        },
+        {
+          "name": "Unit II",
+          "topics": [
+            "The Epics: Historical Importance of Ramayana and Mahabharata",
+            "Impact of Alexander’s Invasion on Social and Cultural Life",
+            "Position of Women: Harappan, Early Vedic and Later Vedic Age",
+            "Map Work: Mohenjodaro, Harappa, Kotla Nihang Khan, Sanghol, Banawali, Taxila, Indraprastha, Hastinapur, Kurukshetra, Srinagar, Purusapura and Sakala"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1-pol-dsc",
+      "name": "Introduction to Political Science",
+      "code": "POL-DSC-1(MAJ/MIN)-101",
+      "category": "DSC · 4 credits",
+      "icon": "⚖️",
+      "source": "Sem 1.pdf",
+      "enabled": true,
+      "units": [
+        {
+          "name": "Unit I",
+          "topics": [
+            "Political Science: Definition, Scope and Relevance",
+            "Normative and Empirical Approaches to Political Science: Characteristics and Features"
+          ]
+        },
+        {
+          "name": "Unit II",
+          "topics": [
+            "Power, Authority and Legitimacy",
+            "Three Dimensional Theory of Power: Decision-making, Agenda Setting and Thought Control"
+          ]
+        },
+        {
+          "name": "Unit III",
+          "topics": [
+            "State: Meaning, Nature and Elements",
+            "Role of State in Society",
+            "Historical Evolution and Features of the Modern State"
+          ]
+        },
+        {
+          "name": "Unit IV",
+          "topics": [
+            "Constitutionalism: Meaning, Features and Significance",
+            "Rule of Law",
+            "Democracy: Meaning and Features — Popular Rule, Public Opinion and Political Participation"
+          ]
+        }
+      ]
+    }
+  ],
+  "2": [
+    {
+      "id": "s2-eng-aec",
+      "name": "Language Skills: Reading and Writing",
+      "code": "ENG-AEC-2-201",
+      "category": "AEC · 2 credits",
+      "icon": "✍️",
+      "source": "sem 2.pdf",
+      "enabled": true,
+      "units": [
+        {
+          "name": "Unit I · Reading",
+          "topics": [
+            "Close Reading",
+            "Comprehension",
+            "Summary",
+            "Paraphrasing",
+            "Interpreting Graphs and Charts"
+          ]
+        },
+        {
+          "name": "Unit II · Writing",
+          "topics": [
+            "Paragraph Writing",
+            "Note-Making",
+            "Letter/E-mail Writing",
+            "Resume Writing",
+            "Report Writing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2-phi-vac",
+      "name": "Philosophical Thoughts of Dr. B.R. Ambedkar",
+      "code": "PHI-VAC-2-201",
+      "category": "VAC · 2 credits",
+      "icon": "🪷",
+      "source": "sem 2.pdf",
+      "enabled": true,
+      "units": [
+        {
+          "name": "Unit I · Ambedkar and Indian Philosophy",
+          "topics": [
+            "Philosophy of Dr. B.R. Ambedkar in Socio-Political Context",
+            "Construction of Rational, Moral and Humanistic Religion"
+          ]
+        },
+        {
+          "name": "Unit II · Moral and Political Philosophy",
+          "topics": [
+            "Human Dignity and Social Justice",
+            "Casteless Society and Dalit Movement"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2-geo-sec",
+      "name": "Physical Landscapes (Field-Based Learning)",
+      "code": "GEOG-SEC-2-201",
+      "category": "SEC · 3 credits",
+      "icon": "🏞️",
+      "source": "sem 2.pdf",
+      "enabled": true,
+      "units": [
+        {
+          "name": "Unit I · Understanding Physical Landscapes",
+          "topics": [
+            "Meaning, Idea and Components of Physical Landscape",
+            "Identifying Physical Landscape Features (Hills and Plains)",
+            "Tools and Techniques to Analyse Physical Landscapes"
+          ]
+        },
+        {
+          "name": "Unit II · Understanding River Landscapes",
+          "topics": [
+            "The Concept of Watershed, Catchment and Basin",
+            "River Erosion, Transportation and Deposition Processes",
+            "Landforms and Features in a River System"
+          ]
+        },
+        {
+          "name": "Unit III · Conducting Physical Survey",
+          "topics": [
+            "Preparing for Physical Survey to Understand Landscapes",
+            "Conducting Field Observations and Collecting Information",
+            "Mapping and Analysing Physical Landscapes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2-pub-mdc",
+      "name": "Introduction to Indian Administration",
+      "code": "PUB-MDC-2-201",
+      "category": "MDC · 3 credits",
+      "icon": "🏛️",
+      "source": "sem 2.pdf",
+      "enabled": true,
+      "units": [
+        {
+          "name": "Unit I",
+          "topics": [
+            "Meaning and Significance of Indian Administration",
+            "Historical Background and Evolution of Indian Administration",
+            "Features of Indian Administration"
+          ]
+        },
+        {
+          "name": "Unit II",
+          "topics": [
+            "Union Executive: President and Prime Minister",
+            "State Executive: Governor and Chief Minister",
+            "Central Secretariat and State Secretariat"
+          ]
+        },
+        {
+          "name": "Unit III",
+          "topics": [
+            "Union Public Service Commission: Composition and Functions",
+            "State Public Service Commission: Composition and Functions",
+            "Comptroller and Auditor General: Appointment and Functions",
+            "Election Commission of India: Composition and Functions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2-geo-dsc",
+      "name": "Geomorphology (Theory & Practical)",
+      "code": "GEOG-DSC-2 (MAJ-2/MIN-2)-201",
+      "category": "DSC · 4 credits",
+      "icon": "⛰️",
+      "source": "sem 2.pdf",
+      "enabled": true,
+      "units": [
+        {
+          "name": "Unit I · Foundations to Geomorphology",
+          "topics": [
+            "Geomorphology: Nature, Scope and Applications",
+            "Factors Controlling Landform Development",
+            "Approaches to Study Landforms"
+          ]
+        },
+        {
+          "name": "Unit II · Earth Movements and Mechanisms",
+          "topics": [
+            "Diastrophism: Epeirogenic and Orogenic Forces and Associated Features",
+            "Types and Features Associated with Folds and Faults",
+            "Sudden Movements: Mechanisms, Types and Distribution of Volcanoes and Earthquakes"
+          ]
+        },
+        {
+          "name": "Unit III · Exogenic Processes and Mechanisms",
+          "topics": [
+            "Weathering: Types, Processes and Contributing Factors",
+            "Mass Movement: Classification and Characteristics",
+            "Erosion and Deposition Processes"
+          ]
+        },
+        {
+          "name": "Unit IV · Geomorphic Processes, Agents and Dynamics",
+          "topics": [
+            "Fluvial Processes and Landforms",
+            "Glacial Processes and Landforms",
+            "Aeolian Processes and Landforms"
+          ]
+        },
+        {
+          "name": "Practical Exercises",
+          "topics": [
+            "Folds: Diagrammatic Representation and Description",
+            "Faults: Diagrammatic Representation and Description",
+            "Slope: Measurement Techniques and Analysis",
+            "Terrain Representation: Block Diagram and Cross Section",
+            "Morphometric Analysis of Drainage Basin",
+            "Field Visit: Landform Identification and Mapping"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2-his-dsc",
+      "name": "History of India c. 1200–1947 CE",
+      "code": "HIS-DSC-2 (MAJ/MIN)-201",
+      "category": "DSC · 4 credits",
+      "icon": "📜",
+      "source": "sem 2.pdf",
+      "enabled": true,
+      "units": [
+        {
+          "name": "Unit I",
+          "topics": [
+            "Emergence of Medieval States: Kingship, Nobility and Ulema"
+          ]
+        },
+        {
+          "name": "Unit II",
+          "topics": [
+            "Emergence of Vijayanagar",
+            "Maratha Empire",
+            "Khalsa Raj"
+          ]
+        },
+        {
+          "name": "Unit III",
+          "topics": [
+            "Arrival of European Traders, with Special Reference to the British East India Company",
+            "Indian Resistance of 1857"
+          ]
+        },
+        {
+          "name": "Unit IV",
+          "topics": [
+            "Contribution of Ghadar, Akalis, Naujawan Bharat Sabha and INA in Indian Independence"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2-hcp",
+      "name": "History and Culture of Punjab from the Mauryan Times to c. 1200 CE",
+      "code": "HCP-COMPL-2-201",
+      "category": "Compulsory · 2 credits",
+      "icon": "🏺",
+      "source": "sem 2.pdf",
+      "enabled": true,
+      "units": [
+        {
+          "name": "Unit I",
+          "topics": [
+            "The Mauryan Empire: Social, Economic and Religious Life",
+            "The Kushanas: Impact of Kanishka’s Rule on Punjab",
+            "The Guptas: Cultural and Scientific Developments",
+            "Position of Women under the Mauryas, Guptas and Vardhanas"
+          ]
+        },
+        {
+          "name": "Unit II",
+          "topics": [
+            "Depiction of Punjab in the Accounts of Chinese Travellers Fahien and Hwen Tsang",
+            "Society and Culture on the Eve of the Turkish Invasion of Punjab",
+            "Punjab in the Kitab-ul-Hind of Alberuni",
+            "Map Work: Lahore, Multan, Bathinda, Uchh, Jalandhar, Thanesar, Kangra, Taxila, Kundalvana, Pehowa and Thatta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2-pol-dsc",
+      "name": "Introduction to Indian Political System",
+      "code": "POL-DSC-2(MAJ/MIN)-201",
+      "category": "DSC · 4 credits",
+      "icon": "⚖️",
+      "source": "sem 2.pdf",
+      "enabled": true,
+      "units": [
+        {
+          "name": "Unit I",
+          "topics": [
+            "Making of the Indian Constitution: Historical Antecedents",
+            "Constituent Assembly: Composition and Ideologies at Work"
+          ]
+        },
+        {
+          "name": "Unit II",
+          "topics": [
+            "Founding Principles of the Indian Constitution",
+            "Preamble: Philosophy of the Constitution"
+          ]
+        },
+        {
+          "name": "Unit III",
+          "topics": [
+            "Fundamental Rights",
+            "Directive Principles of State Policy"
+          ]
+        },
+        {
+          "name": "Unit IV",
+          "topics": [
+            "Union Parliament: Composition and Powers",
+            "Union Executive: The President and the Prime Minister",
+            "Union Judiciary: The Supreme Court"
+          ]
+        }
+      ]
+    }
+  ]
+};
+const STORAGE_KEY="collegeStudyTracker_v2";
+let state={semester:"1",data:initialData,activity:{},theme:"light"};
+let activeSubjectId=null, modalAction=null, toastTimer=null;
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+function deepClone(o){return JSON.parse(JSON.stringify(o))}
+function loadState(){try{const saved=localStorage.getItem(STORAGE_KEY);if(saved){const parsed=JSON.parse(saved);state={...state,...parsed};if(!state.data||!state.data["1"]||!state.data["2"])state.data=deepClone(initialData)}}catch(e){console.warn("Could not load saved data",e)}}
+function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){toast("Storage is full. Download a backup and remove old data.")}}
+function allSubjects(sem=state.semester){return (state.data[sem]||[]).filter(s=>s.enabled)}
+function allTopics(subject){const out=[];subject.units.forEach((u,ui)=>u.topics.forEach((name,ti)=>{out.push({name,unit:u.name,unitIndex:ui,topicIndex:ti,subtopicIndex:null,subjectId:subject.id,subjectName:subject.name,semester:subject.semester||"",status:u.statuses?.[ti]||"not",revision:!!u.revisions?.[ti]});(u.subtopics?.[ti]||[]).forEach((sub,si)=>out.push({name:sub.name,unit:u.name,unitIndex:ui,topicIndex:ti,subtopicIndex:si,subjectId:subject.id,subjectName:subject.name,semester:subject.semester||"",status:sub.status|| (sub.done?"done":"not"),revision:!!sub.revision,parentName:name}))}));return out}
+function subjectCounts(s){const topics=allTopics(s),done=topics.filter(t=>t.status==="done").length,progress=topics.filter(t=>t.status==="progress").length,rev=topics.filter(t=>t.revision).length;return{total:topics.length,done,progress,rev,pct:topics.length?Math.round(done/topics.length*100):0}}
+function semesterCounts(sem){const topics=allSubjects(sem).flatMap(allTopics),done=topics.filter(t=>t.status==="done").length,progress=topics.filter(t=>t.status==="progress").length,rev=topics.filter(t=>t.revision).length;return{total:topics.length,done,progress,rev,pct:topics.length?Math.round(done/topics.length*100):0}}
+function overallCounts(){const topics=[...allSubjects("1"),...allSubjects("2")].flatMap(allTopics),done=topics.filter(t=>t.status==="done").length,progress=topics.filter(t=>t.status==="progress").length,rev=topics.filter(t=>t.revision).length;return{total:topics.length,done,progress,rev,pct:topics.length?Math.round(done/topics.length*100):0}}
+function getSubject(id){return Object.values(state.data).flat().find(s=>s.id===id)}
+function markActivity(){state.activity[new Date().toISOString().slice(0,10)]=(state.activity[new Date().toISOString().slice(0,10)]||0)+1;saveState()}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add("hidden"),2600)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){document.body.classList.toggle("dark",state.theme==="dark");$("#themeBtn").textContent=state.theme==="dark"?"☀ Light":"☾ Theme";$$(".semester-switch button").forEach(b=>b.classList.toggle("active",b.dataset.sem===state.semester));$("#subjectsHeading").textContent=`Your subjects · Semester ${state.semester==="1"?"I":"II"}`;$("#semLabel").textContent=state.semester==="1"?"Sem I":"Sem II";renderStats();renderSemesterCards();renderSubjects();renderBars();renderActivity();renderFilters();renderSearch();if(activeSubjectId&&getSubject(activeSubjectId))renderDetail()}
+function renderStats(){const c=overallCounts();$("#statProgress").textContent=c.pct+"%";$("#statBar").style.width=c.pct+"%";$("#statCount").textContent=`${c.done} of ${c.total} study items completed`;$("#statInProgress").textContent=c.progress;$("#statRevision").textContent=c.rev;$("#statRevisionSub").textContent="Topics marked revised";const days=Object.keys(state.activity||{}).filter(d=>state.activity[d]>0).length;$("#statDays").textContent=days;$("#heroPct").textContent=c.pct+"%";$("#heroRing").style.setProperty("--pct",c.pct+"%")}
+function renderSemesterCards(){["1","2"].forEach(sem=>{const c=semesterCounts(sem),n=sem==="1"?"sem1":"sem2";$("#"+n+"Pct").textContent=c.pct+"%";$("#"+n+"Count").textContent=`${c.done} of ${c.total} topics completed` ;$("#"+n+"Bar").style.width=c.pct+"%"});$$("[data-sem-card]").forEach(b=>b.classList.toggle("active",b.dataset.semCard===state.semester))}
+function renderSubjects(){const grid=$("#subjectGrid");const subs=allSubjects();if(!subs.length){grid.innerHTML='<div class="empty">No enabled subjects. Add a subject or enable one in subject settings.</div>';return}grid.innerHTML=subs.map(s=>{const c=subjectCounts(s);return `<article class="subject-card"><div class="subject-head"><div class="subject-icon">${esc(s.icon||"📘")}</div><div style="min-width:0;flex:1"><div class="subject-title">${esc(s.name)}</div><div class="subject-code">${esc(s.code||"No course code")}</div><span class="pill">${esc(s.category||"Subject")}</span></div></div><div class="subject-progress"><span>${c.done}/${c.total} topics</span><b>${c.pct}%</b></div><div class="track"><span style="width:${c.pct}%"></span></div><div class="subject-footer"><span class="muted" style="font-size:11px">${c.progress} in progress · ${c.rev} revised</span><button class="text-btn" data-open="${s.id}">Open →</button></div></article>`}).join("");$$("[data-open]").forEach(b=>b.onclick=()=>openSubject(b.dataset.open))}
+function renderBars(){const subs=allSubjects();$("#subjectBars").innerHTML=subs.map(s=>{const c=subjectCounts(s);return `<div class="bar-row"><div class="bar-label"><span>${esc(s.name)}</span><span>${c.pct}%</span></div><div class="track"><span style="width:${c.pct}%"></span></div></div>`}).join("")||'<div class="empty">Enable a subject to see progress.</div>'}
+function renderActivity(){const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);const key=d.toISOString().slice(0,10);days.push({key,label:d.toLocaleDateString(undefined,{weekday:"short"}),count:state.activity[key]||0})}const max=Math.max(1,...days.map(d=>d.count));$("#activityChart").innerHTML=`<div style="height:126px;display:flex;align-items:end;gap:9px;padding:8px 0 0">${days.map(d=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:end"><span style="font-size:10px;color:var(--muted)">${d.count||""}</span><div title="${d.key}: ${d.count} tracker updates" style="width:100%;max-width:28px;height:${Math.max(d.count?8:3,d.count/max*76)}px;background:${d.count?'var(--accent)':'var(--line)'};border-radius:7px 7px 3px 3px"></div><span style="font-size:10px;color:var(--muted)">${d.label}</span></div>`).join("")}</div>`}
+function renderFilters(){const cur=$("#subjectFilter").value||"all";const opts=allSubjects().map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join("");$("#subjectFilter").innerHTML='<option value="all">All subjects</option>'+opts;if([...$("#subjectFilter").options].some(o=>o.value===cur))$("#subjectFilter").value=cur}
+function renderSearch(){const q=$("#searchInput").value.trim().toLowerCase(),status=$("#statusFilter").value,sub=$("#subjectFilter").value;const list=$("#searchResults");if(!q&&status==="all"&&sub==="all"){list.innerHTML='<div class="empty">Type a keyword or choose a filter to show matching topics.</div>';return}const matches=[];allSubjects().forEach(s=>allTopics(s).forEach(t=>{if(q&&!`${t.name} ${t.unit} ${s.name} ${s.code}`.toLowerCase().includes(q))return;if(sub!=="all"&&s.id!==sub)return;if(status==="not"&&t.status!=="not")return;if(status==="progress"&&t.status!=="progress")return;if(status==="done"&&t.status!=="done")return;if(status==="revision"&&!t.revision)return;matches.push({...t,subjectId:s.id,subjectName:s.name})}));if(!matches.length){list.innerHTML='<div class="empty">No matching topics. Try another search or filter.</div>';return}list.innerHTML=matches.slice(0,60).map(t=>`<div class="list-row"><div style="min-width:0"><div style="font-weight:700">${esc(t.name)}</div><div class="muted" style="font-size:11px">${esc(t.subjectName)} · ${esc(t.unit)}</div></div><button class="text-btn" data-goto="${t.subjectId}" data-unit="${t.unitIndex}" data-topic="${t.topicIndex}">Open →</button></div>`).join("")+(matches.length>60?`<div class="muted" style="font-size:11px">Showing first 60 of ${matches.length} results.</div>`:"");$$("[data-goto]").forEach(b=>b.onclick=()=>{openSubject(b.dataset.goto);setTimeout(()=>{const el=$(`[data-topic-id="${b.dataset.unit}-${b.dataset.topic}"]`);el?.scrollIntoView({behavior:"smooth",block:"center"})},80)})}
+function openSubject(id){activeSubjectId=id;$("#overviewPanel").classList.add("hidden");$("#detailPanel").classList.add("open");renderDetail();window.scrollTo({top:0,behavior:"smooth"})}
+function closeDetail(){activeSubjectId=null;$("#detailPanel").classList.remove("open");$("#overviewPanel").classList.remove("hidden")}
+function renderDetail(){const openUnits=new Set(Array.from($("#unitList").querySelectorAll(".unit")).map((d,i)=>d.open?i:-1).filter(i=>i>=0));const s=getSubject(activeSubjectId);if(!s)return;const c=subjectCounts(s);$("#detailTitle").textContent=s.name;$("#detailCrumb").textContent=s.name;$("#detailMeta").textContent=`${s.code||"No course code"} · ${s.category||"Subject"} · ${c.done}/${c.total} study items completed (${c.pct}%)`;
+$("#unitList").innerHTML=s.units.map((u,ui)=>{u.subtopics=u.subtopics||{};const unitItems=()=>u.topics.reduce((n,_,ti)=>n+1+(u.subtopics[ti]||[]).length,0);const unitDone=()=>u.topics.reduce((n,_,ti)=>n+((u.statuses?.[ti]||"not")==="done"?1:0)+(u.subtopics[ti]||[]).filter(x=>(x.status||(x.done?"done":"not"))==="done").length,0);return `<details class="unit" ${openUnits.has(ui)?"open":""}><summary><span>${esc(u.name)}</span><span class="unit-count">${unitDone()}/${unitItems()} complete　⌄</span></summary>${u.topics.map((name,ti)=>{const st=u.statuses?.[ti]||"not",rv=!!u.revisions?.[ti],subs=u.subtopics[ti]||[];return `<div class="topic ${st==="done"?"completed":""}" data-topic-id="${ui}-${ti}"><div class="topic-title-row"><input class="topic-check" type="checkbox" data-topic-check="${ui}:${ti}" ${st==="done"?"checked":""} aria-label="Mark ${esc(name)} completed"><div class="topic-name">${esc(name)}</div></div><div class="topic-controls"><select class="topic-status" data-status="${ui}:${ti}" aria-label="Study status for ${esc(name)}" ${st==="done"?"disabled":""}><option value="not" ${st==="not"?"selected":""}>Not started</option><option value="progress" ${st==="progress"?"selected":""}>In progress</option></select><label class="revision"><input type="checkbox" data-revision="${ui}:${ti}" ${rv?"checked":""}> Revised</label></div><div class="subtopic-area"><button class="subtopic-toggle" data-toggle-subs="${ui}:${ti}">${subs.length?`▾ ${subs.length} subtopic${subs.length===1?"":"s"}`:"＋ Add subtopic"}</button>${subs.length?`<div data-sublist="${ui}:${ti}">${subs.map((sub,si)=>{const ss=sub.status||(sub.done?"done":"not");return `<div class="subtopic-row ${ss==="done"?"done":""}"><label><input type="checkbox" data-sub-check="${ui}:${ti}:${si}" ${ss==="done"?"checked":""}><span>${esc(sub.name)}</span></label><select class="topic-status" data-sub-status="${ui}:${ti}:${si}" ${ss==="done"?"disabled":""}><option value="not" ${ss==="not"?"selected":""}>Not started</option><option value="progress" ${ss==="progress"?"selected":""}>In progress</option></select><button class="subtopic-toggle" data-delete-sub="${ui}:${ti}:${si}" aria-label="Delete subtopic">×</button></div>`}).join("")}</div><button class="subtopic-toggle" data-add-sub="${ui}:${ti}">＋ Add subtopic</button>`:""}</div></div>`}).join("")}</details>`}).join("");
+$$("[data-topic-check]").forEach(ch=>ch.onchange=()=>{const [ui,ti]=ch.dataset.topicCheck.split(":").map(Number),u=getSubject(activeSubjectId).units[ui];u.statuses=u.statuses||[];u.statuses[ti]=ch.checked?"done":"not";markActivity();render();renderDetail()});
+$$("[data-status]").forEach(sel=>sel.onchange=()=>{const [ui,ti]=sel.dataset.status.split(":").map(Number),u=getSubject(activeSubjectId).units[ui];u.statuses=u.statuses||[];u.statuses[ti]=sel.value;markActivity();render();renderDetail()});
+$$("[data-revision]").forEach(ch=>ch.onchange=()=>{const [ui,ti]=ch.dataset.revision.split(":").map(Number),u=getSubject(activeSubjectId).units[ui];u.revisions=u.revisions||[];u.revisions[ti]=ch.checked;markActivity();render();renderDetail()});
+$$("[data-add-sub]").forEach(b=>b.onclick=()=>{const [ui,ti]=b.dataset.addSub.split(":").map(Number),u=getSubject(activeSubjectId).units[ui],name=prompt("Enter a subtopic name:");if(!name||!name.trim())return;u.subtopics=u.subtopics||{};u.subtopics[ti]=u.subtopics[ti]||[];u.subtopics[ti].push({name:name.trim(),status:"not",revision:false});markActivity();render();renderDetail();toast("Subtopic added.")});
+$$("[data-toggle-subs]").forEach(b=>b.onclick=()=>{const [ui,ti]=b.dataset.toggleSubs.split(":").map(Number),u=getSubject(activeSubjectId).units[ui];if(!(u.subtopics?.[ti]||[]).length){const name=prompt("Enter a subtopic name:");if(!name||!name.trim())return;u.subtopics=u.subtopics||{};u.subtopics[ti]=[{name:name.trim(),status:"not",revision:false}];markActivity();render();renderDetail();return}const list=$(`[data-sublist="${ui}:${ti}"]`);if(list)list.classList.toggle("hidden")});
+$$("[data-sub-check]").forEach(ch=>ch.onchange=()=>{const [ui,ti,si]=ch.dataset.subCheck.split(":").map(Number),u=getSubject(activeSubjectId).units[ui],sub=u.subtopics[ti][si];sub.status=ch.checked?"done":"not";sub.done=ch.checked;markActivity();render();renderDetail()});
+$$("[data-sub-status]").forEach(sel=>sel.onchange=()=>{const [ui,ti,si]=sel.dataset.subStatus.split(":").map(Number),sub=getSubject(activeSubjectId).units[ui].subtopics[ti][si];sub.status=sel.value;sub.done=false;markActivity();render();renderDetail()});
+$$("[data-delete-sub]").forEach(b=>b.onclick=()=>{const [ui,ti,si]=b.dataset.deleteSub.split(":").map(Number);if(!confirm("Delete this subtopic?"))return;getSubject(activeSubjectId).units[ui].subtopics[ti].splice(si,1);markActivity();render();renderDetail()});
+}
+function modal(title,body,action){$("#modalTitle").textContent=title;$("#modalBody").innerHTML=body;modalAction=action;$("#modalBackdrop").classList.add("show")}
+function closeModal(){$("#modalBackdrop").classList.remove("show");modalAction=null}
+function subjectForm(s){return `<div class="field"><label>Subject name</label><input id="fName" required value="${esc(s?.name||"")}"></div><div class="field"><label>Course code (optional)</label><input id="fCode" value="${esc(s?.code||"")}"></div><div class="field"><label>Category / credits (optional)</label><input id="fCategory" value="${esc(s?.category||"")}"></div><div class="field"><label>Icon (emoji or short symbol)</label><input id="fIcon" maxlength="4" value="${esc(s?.icon||"📘")}"></div><div class="field"><label>Semester</label><select id="fSem"><option value="1" ${(s?.semester||state.semester)==="1"?"selected":""}>Semester I</option><option value="2" ${(s?.semester||state.semester)==="2"?"selected":""}>Semester II</option></select></div><div class="field"><label><input type="checkbox" id="fEnabled" ${s?.enabled!==false?"checked":""}> Show this subject in progress totals</label></div>`}
+function addSubject(){modal("Add a subject",subjectForm(null),()=>{const name=$("#fName").value.trim();if(!name){toast("Please enter a subject name.");return false}const sem=$("#fSem").value;const id="custom-"+Date.now();state.data[sem].push({id,name,code:$("#fCode").value.trim(),category:$("#fCategory").value.trim(),icon:$("#fIcon").value.trim()||"📘",source:"Added manually",enabled:$("#fEnabled").checked,semester:sem,units:[{name:"Unit I",topics:[]}]});saveState();state.semester=sem;render();toast("Subject added. Open it to edit its topics.");return true})}
+function editSubject(){const s=getSubject(activeSubjectId);if(!s)return;modal("Edit subject",subjectForm(s),()=>{const name=$("#fName").value.trim();if(!name){toast("Please enter a subject name.");return false}const newSem=$("#fSem").value;Object.assign(s,{name,code:$("#fCode").value.trim(),category:$("#fCategory").value.trim(),icon:$("#fIcon").value.trim()||"📘",enabled:$("#fEnabled").checked});if(newSem!==state.semester){const arr=state.data[newSem];if(!arr.some(x=>x.id===s.id)){state.data[state.semester]=state.data[state.semester].filter(x=>x.id!==s.id);state.data[newSem].push(s)}state.semester=newSem}saveState();render();renderDetail();toast("Subject updated.");return true})}
+function addTopic(){const s=getSubject(activeSubjectId);if(!s)return;modal("Add a unit or topic",`<div class="field"><label>Choose where to add</label><select id="fUnit">${s.units.map((u,i)=>`<option value="${i}">${esc(u.name)}</option>`).join("")}<option value="new">＋ Create a new unit</option></select></div><div class="field"><label>New unit name (if creating one)</label><input id="fNewUnit" placeholder="e.g. Unit V"></div><div class="field"><label>Topic name</label><input id="fTopic" placeholder="Enter the exact syllabus topic"></div>`,()=>{const name=$("#fTopic").value.trim();if(!name){toast("Enter a topic name.");return false}let idx=$("#fUnit").value;if(idx==="new"){const un=$("#fNewUnit").value.trim();if(!un){toast("Enter the new unit name.");return false}s.units.push({name:un,topics:[]});idx=String(s.units.length-1)}s.units[Number(idx)].topics.push(name);saveState();render();renderDetail();toast("Topic added.");return true})}
+function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function backup(){download("college-study-tracker-backup.json",JSON.stringify({app:"College Study Tracker",version:1,exportedAt:new Date().toISOString(),state},null,2),"application/json");toast("Backup downloaded. Keep it somewhere safe.")}
+function restore(file){const reader=new FileReader();reader.onload=()=>{try{const obj=JSON.parse(reader.result);const incoming=obj.state||obj;if(!incoming.data?.["1"]||!incoming.data?.["2"])throw new Error("This file does not look like a College Study Tracker backup.");if(!confirm("Restore this backup? Current tracker data on this device will be replaced."))return;state={...state,...incoming};saveState();activeSubjectId=null;closeDetail();render();toast("Backup restored successfully.")}catch(e){toast("Could not restore: "+e.message)}};reader.readAsText(file)}
+function resetProgress(){if(!confirm("Reset all topic statuses, revision marks and activity? Your subject/topic list will remain."))return;Object.values(state.data).flat().forEach(s=>s.units.forEach(u=>{delete u.statuses;delete u.revisions}));state.activity={};saveState();render();toast("Progress reset. Subjects and topics were kept.")}
+function quickFilter(val){$("#statusFilter").value=val;$("#searchInput").value="";$("#searchPanel").open=true;$("#searchResults").scrollIntoView({behavior:"smooth",block:"start"});renderSearch()}
+loadState();
+$$('[data-sem-card]').forEach(b=>b.onclick=()=>{state.semester=b.dataset.semCard;activeSubjectId=null;closeDetail();saveState();render();document.getElementById('overviewPanel').scrollIntoView({behavior:'smooth',block:'start'})});
+$("#themeBtn").onclick=()=>{state.theme=state.theme==="dark"?"light":"dark";saveState();render()};
+$("#backupBtn").onclick=backup;$("#restoreBtn").onclick=()=>$("#restoreFile").click();$("#restoreFile").onchange=e=>{if(e.target.files[0])restore(e.target.files[0]);e.target.value=""};
+$("#printBtn").onclick=()=>window.print();$("#resetBtn").onclick=resetProgress;$("#addSubjectBtn").onclick=addSubject;$("#editSubjectBtn").onclick=editSubject;$("#addTopicBtn").onclick=addTopic;$("#backBtn").onclick=closeDetail;
+$("#expandAllBtn").onclick=()=>$$(".unit").forEach(d=>d.open=true);$("#collapseAllBtn").onclick=()=>$$(".unit").forEach(d=>d.open=false);
+$("#searchInput").oninput=renderSearch;$("#statusFilter").onchange=renderSearch;$("#subjectFilter").onchange=renderSearch;
+$("#modalCancel").onclick=closeModal;$("#modalBackdrop").onclick=e=>{if(e.target===$("#modalBackdrop"))closeModal()};$("#modalSave").onclick=()=>{if(modalAction&&modalAction())closeModal()};
+$$("[data-quick]").forEach(b=>b.onclick=()=>quickFilter(b.dataset.quick));
+$$('[data-nav]').forEach(b=>b.onclick=()=>{const target={home:'homeSection',subjects:'overviewPanel',stats:'statsSection',settings:'settingsSection'}[b.dataset.nav];$$('[data-nav]').forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.nav==='subjects'&&activeSubjectId)closeDetail();const el=document.getElementById(target);if(el){if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'})}});
+render();
+</script>
+</body>
+</html>
